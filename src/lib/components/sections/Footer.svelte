@@ -90,6 +90,13 @@
     background: var(--deep-green);
   }
 
+  @media (max-width: 34rem) {
+    .back-to-top {
+      width: 2.65rem;
+      height: 2.65rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .back-to-top {
       transition: none;
