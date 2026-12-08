@@ -3,6 +3,8 @@
   import Hero from '$lib/components/sections/Hero.svelte';
   import Services from '$lib/components/sections/Services.svelte';
   import About from '$lib/components/sections/About.svelte';
+  import Modalites from '$lib/components/sections/Modalites.svelte';
+  import Faq from '$lib/components/sections/Faq.svelte';
   import Contact from '$lib/components/sections/Contact.svelte';
   import Footer from '$lib/components/sections/Footer.svelte';
 </script>
@@ -18,6 +20,8 @@
   <Hero />
   <Services />
   <About />
+  <Modalites />
+  <Faq />
   <Contact />
 </main>
 <Footer />
