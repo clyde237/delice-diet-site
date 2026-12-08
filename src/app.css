@@ -168,12 +168,12 @@
     .navigation li a:hover { color: var(--forest); text-decoration: underline; }
     .header-appointment { min-height: 2.75rem; }
     .menu-toggle {
-      display: inline-flex;
+      display: none;
       min-height: 2.75rem;
       align-items: center;
       gap: .45rem;
       margin-left: auto;
-      padding: .4rem .65rem;
+      padding: .4rem .75rem;
       border: 1px solid var(--border);
       border-radius: var(--radius-small);
       background: var(--paper);
@@ -612,10 +612,9 @@
 
     @media (max-width: 56rem) {
       html { scroll-padding-top: 5.05rem; }
-      /* La navigation mobile reste déployée tant que le menu repliable est absent. */
-      .site-header:not([data-menu-ready]) + main .services { scroll-margin-top: 14rem; }
-      .masthead { min-height: 4.1rem; flex-wrap: wrap; column-gap: .75rem; row-gap: 0; }
+      .masthead { min-height: 4.1rem; flex-wrap: wrap; column-gap: .75rem; row-gap: 0; position: relative; }
       .brand-name { font-size: 1.58rem; }
+      .menu-toggle { display: inline-flex; }
       .navigation {
         flex: 0 0 100%;
         grid-template-columns: 1fr;
@@ -624,23 +623,26 @@
       }
       .navigation ul { display: grid; justify-self: stretch; gap: 0; }
       .navigation li a { padding-inline: .25rem; }
-      .header-appointment { justify-self: start; }
+      .header-appointment { justify-self: stretch; width: 100%; }
       .site-header[data-menu-ready] .navigation {
+        display: none;
         position: absolute;
-        inset: 100% var(--gutter) auto;
+        inset: 100% 0 auto;
         max-height: calc(100vh - 5rem);
         max-height: calc(100dvh - 5rem);
         overflow: auto;
-        padding: .75rem;
+        padding: .85rem;
         border: 1px solid var(--border);
         border-radius: var(--radius-card);
         background: #FCFBF6;
-        box-shadow: 0 .6rem 1.9rem rgba(16, 51, 30, .12);
+        box-shadow: 0 .6rem 1.9rem rgba(16, 51, 30, .14);
       }
+      .site-header[data-menu-ready] .navigation.is-open { display: grid; }
       .site-header[data-menu-ready] .navigation li a { padding-inline: .65rem; }
-      .about-grid, .contact-grid { gap: 1.6rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+      .about-copy { grid-row: 1; }
       .modalities-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 1.65rem; }
     }
 
     @media (max-width: 42rem) {
@@ -656,6 +658,11 @@
       .visit-bar { grid-template-columns: 1fr; }
       .visit-bar .text-link { justify-self: start; text-align: left; }
       .form-row { grid-template-columns: 1fr; }
+      .form-actions { display: grid; }
+      .form-actions .button { width: 100%; }
+      .faq-question { padding: 1rem; font-size: 1.12rem; }
+      .faq-answer { padding: 0 1rem 1rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-width: 23rem) {
