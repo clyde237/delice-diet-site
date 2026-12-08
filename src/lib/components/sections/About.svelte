@@ -1,15 +1,15 @@
 <script lang="ts">
   import { ArrowRight } from '@lucide/svelte';
-  import alimentation from '$lib/assets/alimentation.webp';
+  import cabinet from '$lib/assets/cabinet.webp';
 </script>
 
 <section class="about" id="cabinet" aria-labelledby="about-title" tabindex="-1">
       <div class="wrap about-grid">
-        <img class="about-photo" src={alimentation} width="1056" height="792" alt="Une assiette de riz, haricots, plantain doré et légumes verts." loading="lazy" decoding="async">
+        <img class="about-photo" src={cabinet} width="1200" height="896" alt="Accueil lumineux du cabinet Délice Diet avec une conseillère souriante et un présentoir de fruits frais." loading="lazy" decoding="async">
         <div class="about-copy">
           <p class="eyebrow">Le cabinet Délice Diet</p>
-          <h2 id="about-title">Vos habitudes, notre point de départ.</h2>
-          <p>Délice Diet est un cabinet de nutrition et de diététique au Cameroun. L’accompagnement part de vos repas, de vos préférences et des aliments que vous trouvez près de chez vous.</p>
+          <h2 id="about-title">CABINET NUTRITIONNEL ET DIÉTÉTIQUE DELICE DIET HEALTH</h2>
+          <p>Le cabinet s'allie à vos côtés pour une approche globale de votre santé en intégrant les dimensions physiologiques, comportementales et sensorielles de l'acte alimentaire.</p>
           <a class="text-link" href="#contact">
             Contacter le cabinet
             <ArrowRight class="icon" aria-hidden="true" />
