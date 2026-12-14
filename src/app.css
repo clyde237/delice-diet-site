@@ -19,8 +19,8 @@
       --font-display: "Baskervville", "Noto Serif Display", Georgia, serif;
       --font-body: "DM Sans", "Ubuntu Sans", system-ui, sans-serif;
       --content: 76rem;
-      --gutter: clamp(1rem, 4.8vw, 4.25rem);
-      --space-section: clamp(3.75rem, 7vw, 6.75rem);
+      --gutter: clamp(1.1rem, 4.8vw, 4.25rem);
+      --space-section: clamp(3rem, 6.5vw, 6.75rem);
       --radius-small: .65rem;
       --radius-card: 1.05rem;
       --radius-image: 1.5rem;
@@ -34,6 +34,7 @@
     html { scroll-padding-top: 6rem; }
     body {
       margin: 0;
+      overflow-x: clip;
       background: var(--ivory);
       color: var(--ink);
       font: 400 1rem/1.6 var(--font-body);
@@ -50,8 +51,8 @@
       line-height: 1.06;
       text-wrap: balance;
     }
-    h2 { font-size: clamp(2.25rem, 4vw, 3.65rem); letter-spacing: -.045em; }
-    h3 { font-size: clamp(1.65rem, 2.5vw, 2.12rem); letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.85rem, 4vw, 3.65rem); letter-spacing: -.045em; }
+    h3 { font-size: clamp(1.38rem, 2.5vw, 2.12rem); letter-spacing: -.035em; }
     :focus-visible { outline: 2px solid var(--burnt-orange); outline-offset: 5px; }
     :target:focus { outline-offset: -3px; }
 
@@ -612,13 +613,20 @@
 
     @media (max-width: 56rem) {
       html { scroll-padding-top: 5.05rem; }
-      .masthead { min-height: 4.1rem; flex-wrap: wrap; column-gap: .75rem; row-gap: 0; position: relative; }
-      .brand-name { font-size: 1.58rem; }
-      .menu-toggle { display: inline-flex; }
+      .masthead { min-height: 4.1rem; flex-wrap: nowrap; column-gap: .75rem; position: relative; }
+      .brand-name { font-size: 1.52rem; }
+      .menu-toggle { display: inline-flex; position: relative; z-index: 65; }
+      .site-header.is-menu-open {
+        z-index: 60;
+        background: var(--ivory);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      .site-header.is-menu-open .brand { position: relative; z-index: 65; }
       .navigation {
         flex: 0 0 100%;
         grid-template-columns: 1fr;
-        gap: .45rem;
+        gap: 1.25rem;
         padding: .45rem 0 1rem;
       }
       .navigation ul { display: grid; justify-self: stretch; gap: 0; }
@@ -626,19 +634,36 @@
       .header-appointment { justify-self: stretch; width: 100%; }
       .site-header[data-menu-ready] .navigation {
         display: none;
-        position: absolute;
-        inset: 100% 0 auto;
-        max-height: calc(100vh - 5rem);
-        max-height: calc(100dvh - 5rem);
-        overflow: auto;
-        padding: .85rem;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-card);
-        background: #FCFBF6;
-        box-shadow: 0 .6rem 1.9rem rgba(16, 51, 30, .14);
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
+        padding: 5.1rem var(--gutter) 2rem;
+        background: var(--ivory);
+        align-content: space-between;
       }
-      .site-header[data-menu-ready] .navigation.is-open { display: grid; }
-      .site-header[data-menu-ready] .navigation li a { padding-inline: .65rem; }
+      .site-header[data-menu-ready] .navigation.is-open {
+        display: grid;
+        grid-template-rows: auto auto;
+      }
+      .site-header[data-menu-ready] .navigation ul {
+        border-top: 1px solid var(--border);
+      }
+      .site-header[data-menu-ready] .navigation li {
+        border-bottom: 1px solid var(--border);
+      }
+      .site-header[data-menu-ready] .navigation li a {
+        min-height: 3.4rem;
+        padding-inline: .25rem;
+        font-size: 1.15rem;
+      }
+      .site-header[data-menu-ready] .header-appointment {
+        min-height: 3.25rem;
+        font-size: 1rem;
+      }
       .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 1.8rem; }
       .about-copy { grid-row: 1; }
       .modalities-grid { grid-template-columns: 1fr; }
@@ -647,30 +672,46 @@
 
     @media (max-width: 42rem) {
       .services-grid { grid-template-columns: 1fr; }
-      .visit-bar { grid-template-columns: 1fr auto; gap: .35rem .85rem; padding-block: .8rem; }
-      .visit-item + .visit-item { display: none; }
-      .visit-bar .text-link { justify-self: end; text-align: right; }
+      .visit-bar {
+        grid-template-columns: 1fr;
+        gap: .85rem;
+        padding: 1rem 1.15rem;
+        transform: translateY(1rem);
+      }
+      .visit-item + .visit-item {
+        border-left: 0;
+        border-top: 1px solid #C9D8C7;
+        padding-left: 0;
+        padding-top: .85rem;
+      }
+      .visit-bar .text-link {
+        justify-self: start;
+        text-align: left;
+        min-height: 2.25rem;
+      }
       .about-grid, .contact-grid { grid-template-columns: 1fr; }
       .about-copy { grid-row: 1; }
     }
 
     @media (max-width: 34rem) {
-      .visit-bar { grid-template-columns: 1fr; }
-      .visit-bar .text-link { justify-self: start; text-align: left; }
+      .service-heading { gap: .8rem; }
+      .service-icon { width: 2.75rem; height: 2.75rem; }
+      .about-photo { border-radius: var(--radius-card); }
+      .modality-cta { width: 100%; }
+      .contact-card dl { grid-template-columns: 1fr; }
+      .contact-card dt { border-bottom: 0; padding-bottom: .15rem; }
+      .contact-card dd { padding-top: 0; }
       .form-row { grid-template-columns: 1fr; }
       .form-actions { display: grid; }
       .form-actions .button { width: 100%; }
-      .faq-question { padding: 1rem; font-size: 1.12rem; }
+      .faq-question { padding: 1rem; font-size: 1.08rem; }
       .faq-answer { padding: 0 1rem 1rem; }
       .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-width: 23rem) {
       .brand { gap: .4rem; }
-      .brand-name { font-size: 1.43rem; }
-      .contact-card dl { grid-template-columns: 1fr; }
-      .contact-card dt { border: 0; padding-bottom: 0; }
-      .contact-card dd { padding-top: .05rem; }
+      .brand-name { font-size: 1.38rem; }
     }
 
     @media (prefers-reduced-motion: no-preference) {

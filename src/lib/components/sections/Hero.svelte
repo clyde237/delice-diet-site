@@ -129,17 +129,25 @@
     }
 
     h1 {
-      font-size: clamp(2.65rem, 8.8vw, 4.5rem);
+      font-size: clamp(2.15rem, 7.6vw, 4.2rem);
     }
   }
 
   @media (max-width: 34rem) {
     .hero-content {
-      padding-block: 3.5rem 1.75rem;
+      padding-block: 2.75rem 1.25rem;
+    }
+
+    .hero-lead {
+      margin-top: 1rem;
     }
 
     .hero-actions {
       display: grid;
+    }
+
+    .hero-actions .button {
+      width: 100%;
     }
   }
 </style>

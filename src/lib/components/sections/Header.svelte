@@ -13,11 +13,25 @@
       menuOpen = false;
     }
   }
+
+  function handleResize() {
+    if (menuOpen && window.matchMedia('(min-width: 56.0625rem)').matches) {
+      menuOpen = false;
+    }
+  }
+
+  $effect(() => {
+    if (typeof document === 'undefined') return;
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  });
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
+<svelte:window onkeydown={handleKeydown} onresize={handleResize} />
 
-<header class="site-header" id="top" data-menu-ready>
+<header class="site-header" class:is-menu-open={menuOpen} id="top" data-menu-ready>
   <div class="wrap masthead">
     <a class="brand" href="/#accueil" aria-label="Délice Diet, accueil" onclick={closeMenu}>
       <img src={logo} width="42" height="42" alt="" />
@@ -34,7 +48,7 @@
     >
       <Menu class="icon menu-icon-open" aria-hidden="true" />
       <X class="icon menu-icon-close" aria-hidden="true" />
-      <span>Menu</span>
+      <span>{menuOpen ? 'Fermer' : 'Menu'}</span>
     </button>
 
     <nav class="navigation" class:is-open={menuOpen} id="navigation" aria-label="Navigation principale">
