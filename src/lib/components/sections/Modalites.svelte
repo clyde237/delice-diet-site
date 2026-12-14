@@ -12,7 +12,7 @@
       height: 960,
       alt: 'Échange bienveillant lors d’une consultation diététique au cabinet.',
       description:
-        'Un accueil chaleureux et un espace dédié pour prendre le temps de vous écouter, évaluer vos besoins physiologiques et bâtir votre programme sur mesure.',
+        'Un accueil chaleureux et un espace dédié pour prendre le temps de vous écouter, évaluer vos besoins physiologiques et élaborer votre programme alimentaire sur mesure.',
       cta: 'Prendre rendez-vous'
     },
     {
@@ -28,9 +28,9 @@
     {
       title: 'Suivi au quotidien',
       image: alimentationPhoto,
-      width: 1056,
-      height: 792,
-      alt: 'Une assiette équilibrée composée de riz, haricots, plantain doré et légumes verts.',
+      width: 404,
+      height: 336,
+      alt: 'Assiette équilibrée composée de riz, courgettes sautées et morceaux de viande en sauce.',
       description:
         'Un accompagnement souple entre vos rendez-vous pour adapter vos repas aux produits locaux et de saison, poser vos questions et garder le cap.',
       cta: 'Contacter le cabinet'

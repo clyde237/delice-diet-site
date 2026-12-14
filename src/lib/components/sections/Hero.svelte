@@ -71,7 +71,7 @@
   .hero::before {
     z-index: -1;
     content: '';
-    background: linear-gradient(90deg, rgb(11 34 21 / 94%), rgb(13 39 24 / 81%) 51%, rgb(13 39 24 / 24%) 100%);
+    background: linear-gradient(90deg, rgb(11 34 21 / 78%), rgb(13 39 24 / 62%) 51%, rgb(13 39 24 / 15%) 100%);
   }
 
   .hero-content {
@@ -125,7 +125,7 @@
     }
 
     .hero::before {
-      background: linear-gradient(180deg, rgb(11 34 21 / 77%), rgb(11 34 21 / 91%));
+      background: linear-gradient(180deg, rgb(11 34 21 / 58%), rgb(11 34 21 / 76%));
     }
 
     h1 {
